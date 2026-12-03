@@ -19,3 +19,5 @@ jobs:
           python-version: "3.12"
       - name: Validate sitemap URLs
         run: python3 scripts/validate_sitemap.py
+      - name: Validate Houston content quality
+        run: python3 scripts/validate_houston_guides.py
