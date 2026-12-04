@@ -8,10 +8,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "houston-guides" / file for file in (
-    "index.html", "houston-home-selling-guide.html",
-    "the-woodlands-realtor-guide.html", "spring-texas-realtor-guide.html"
-)]
+PAGES = sorted((ROOT / "houston-guides").glob("*.html"))
 
 class PageParser(HTMLParser):
     def __init__(self):
