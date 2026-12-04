@@ -29,6 +29,8 @@ def read_rows(path):
         if not rows.fieldnames:
             raise ValueError("Empty CSV export")
         headers = {h.strip().casefold(): h for h in rows.fieldnames}
+        if "query" not in headers and "top queries" in headers:
+            headers["query"] = headers["top queries"]
         required = ("query", "clicks", "impressions", "position")
         missing = [k for k in required if k not in headers]
         if missing:
