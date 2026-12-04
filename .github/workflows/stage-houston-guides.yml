@@ -1,0 +1,48 @@
+name: Stage Houston guide review PR
+
+on:
+  schedule:
+    # Mondays 14:00 UTC (8:00 CST / 9:00 CDT)
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: houston-guide-staging
+  cancel-in-progress: false
+
+jobs:
+  stage-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Render queued content
+        run: python3 scripts/stage_houston_content.py
+      - name: Validate generated pages and sitemap
+        run: |
+          python3 scripts/validate_sitemap.py
+          python3 scripts/validate_houston_guides.py
+      - name: Create review-only pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "Content: stage Houston guides for editorial review"
+          branch: automation/houston-guides-review
+          delete-branch: true
+          title: "Review staged Houston real estate guides"
+          body: |
+            This automated PR contains files generated from the checked-in content/review-queue JSON.
+            **No changes have been deployed**. Review accuracy, relevance, service area, brokerage
+            and Texas advertising disclosures, internal links and layout before merging.
+            No AI model is called by this workflow and no unreviewed claim is automatically published.
+          draft: true
