@@ -39,9 +39,8 @@ class GSCTests(unittest.TestCase):
                 writer.writerow(["Top queries", "Clicks", "Impressions", "CTR", "Position"])
                 writer.writerow(["houston realtor", "2", "120", "1.67%", "8.3"])
                 writer.writerow(["david polnick", "4", "40", "10%", "1.2"])
-            # GSC sometimes exports "Top queries", not "Query".
-            with self.assertRaises(ValueError):
-                read_rows(path)
+            # Google Search Console also exports "Top queries".
+            self.assertEqual(len(read_rows(path)), 2)
             path.write_text("Query,Clicks,Impressions,CTR,Position\nhouston realtor,2,120,1.67%,8.3\ndavid polnick,4,40,10%,1.2\n")
             rows = read_rows(path)
             self.assertEqual(len(rows), 2)
