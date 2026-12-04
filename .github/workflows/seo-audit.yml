@@ -13,10 +13,12 @@ jobs:
   sitemap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Render queued drafts for validation (no publication)
+        run: python3 scripts/stage_houston_content.py
       - name: Validate sitemap URLs
         run: python3 scripts/validate_sitemap.py
       - name: Validate Houston content quality
