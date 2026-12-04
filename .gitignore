@@ -1,3 +1,7 @@
 .DS_Store
 .vscode/
 assets/video/*.mov
+
+# Analytics reports and user exports stay local; workflow artifacts are retained separately.
+reports/
+*.csv
